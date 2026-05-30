@@ -20,7 +20,6 @@ async def main():
             html_content = await page.content()
             soup = BeautifulSoup(html_content, 'html.parser')
             
-            # Change of strategy: Let's look strictly for anchor (link) tags
             links = soup.find_all('a')
             
             print("\n--- Cleaned Agora Document & Link Targets ---")
@@ -31,23 +30,18 @@ async def main():
                 text = link.get_text().strip()
                 href = link.get('href')
                 
-                # Heuristic Filter: 
-                # 1. Must have text longer than 20 characters (filters out icons/buttons)
-                # 2. Must have a valid destination URL
-                # 3. Skip generic site header/footer navigation paths
+
                 if len(text) > 20 and href:
-                    if href not in seen_urls and not href.startswith(('/about', '/contact', '/privacy')):
-                        # Standardize relative URLs to full domain names
-                        full_url = href if href.startswith('http') else f"https://indiaai.gov.in{href}"
-                        
-                        # Clean up internal whitespace spacing
-                        clean_title = " ".join(text.split())
-                        
-                        print(f"{count}. Title: {clean_title}")
-                        print(f"   URL: {full_url}\n")
-                        
-                        seen_urls.add(href)
-                        count += 1
+                    if "/news/" in href or "/research-reports/" in href or "/ai-standards/" in href:
+                        if href not in seen_urls:
+                            full_url = href if href.startswith('http') else f"https://indiaai.gov.in{href}"
+                            clean_title = " ".join(text.split())
+            
+                            print(f"{count}. Title: {clean_title}")
+                            print(f"   URL: {full_url}\n")
+            
+                            seen_urls.add(href)
+                            count += 1
                         
         except Exception as e:
             print(f"An error occurred: {e}")
