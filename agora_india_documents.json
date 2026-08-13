@@ -1,54 +1,212 @@
 [
-    {
-        "title": "Global technical meeting on AI applications in traditional medicine organized in Delhi",
-        "url": "https://indiaai.gov.in/news/global-technical-meeting-on-ai-applications-in-traditional-medicine-organized-in-delhi",
-        "source": "IndiaAI Portal"
-    },
-    {
-        "title": "AI Courses IIT Jodhpur unveils new program in Applied AI & Data Science Sep 11, 2024 INDIA",
-        "url": "https://indiaai.gov.in/news/iit-jodhpur-unveils-new-program-in-applied-ai-data-science",
-        "source": "IndiaAI Portal"
-    },
-    {
-        "title": "Ai in health AI approach identifies critical interaction points in cancer-related proteins Sep 09, 2024",
-        "url": "https://indiaai.gov.in/news/ai-approach-identifies-critical-interaction-points-in-cancer-related-proteins",
-        "source": "IndiaAI Portal"
-    },
-    {
-        "title": "AI regulation UK signs first international treaty to prevent misuse of AI Sep 06, 2024 UNITED KINGDOM",
-        "url": "https://indiaai.gov.in/news/uk-signs-first-international-treaty-to-prevent-misuse-of-ai",
-        "source": "IndiaAI Portal"
-    },
-    {
-        "title": "AI avatar Design the Future: AI Avatar Creator Challenge Now Live The Ministry of Information & Broadcasting, in partnership with Avtr Meta Labs, launched the AI Avatar Creator Feb 24, 2025 INDIA",
-        "url": "https://indiaai.gov.in/news/design-the-future-ai-avatar-creator-challenge-now-live",
-        "source": "IndiaAI Portal"
-    },
-    {
-        "title": "Prime minister India makes strides in AI for social impact: Prime Minister The Prime Minister has called for global investment in India's rapidly growing AI ecosystem, emphasizing its use for public good. Feb 12, 2025 INDIA",
-        "url": "https://indiaai.gov.in/news/india-makes-strides-in-ai-for-social-impact-prime-minister",
-        "source": "IndiaAI Portal"
-    },
-    {
-        "title": "AI Chatbot National Consumer Helpline expands AI-powered services in India The National Consumer Helpline (NCH) has enhanced consumer grievance redressal through AI-powered speech recognition, translation, and a chatbot. Feb 05, 2025 INDIA",
-        "url": "https://indiaai.gov.in/news/national-consumer-helpline-expands-ai-powered-services-in-india",
-        "source": "IndiaAI Portal"
-    },
-    {
-        "title": "Union Budget Union Budget 2025-26: Centre allocates ₹500 Crore for AI Centre of Excellence in Education The Union Budget 2025-26 allocates ₹500 crore for a Centre of Excellence in AI for Education Feb 01, 2025 INDIA",
-        "url": "https://indiaai.gov.in/news/union-budget-2025-26-centre-allocates-500-crore-for-ai-centre-of-excellence-in-education",
-        "source": "IndiaAI Portal"
-    },
-    {
-        "title": "FREE-AI Committee Report - Framework for Responsible and Ethical Enablement of Artificial Intelligence",
-        "url": "https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?UrlPage=&ID=1306",
-        "source": "Reserve Bank of India (RBI)",
-        "document_type": "Government report"
-    },
-    {
-        "title": "Framework for Self-Regulatory Organisation(s) in the FinTech Sector",
-        "url": "https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?UrlPage=&ID=1263",
-        "source": "Reserve Bank of India (RBI)",
-        "document_type": "Policy statement"
-    }
+  {
+    "title": "Report of committee - A on platforms and data on Artificial Intelligence",
+    "url": "https://www.meity.gov.in/static/uploads/2024/02/11ab.pdf",
+    "source_page_url": "https://www.meity.gov.in/documents",
+    "file_url": "https://www.meity.gov.in/static/uploads/2024/02/11ab.pdf",
+    "source": "Ministry of Electronics and Information Technology (MeitY)",
+    "publisher": "Ministry of Electronics and Information Technology, Government of India",
+    "document_type": "Government report",
+    "author": "Ministry of Electronics and Information Technology, Government of India",
+    "published_date": "2019",
+    "language": "English",
+    "file_type": "PDF",
+    "division": "General",
+    "text_extraction_status": "error: PDF extraction requires pypdf; run pip install -r requirements.txt"
+  },
+  {
+    "title": "Report of committee - B on leveraging Artificial Intelligence for identifying national missions in key sectors",
+    "url": "https://www.meity.gov.in/static/uploads/2024/02/12ab.pdf",
+    "source_page_url": "https://www.meity.gov.in/documents",
+    "file_url": "https://www.meity.gov.in/static/uploads/2024/02/12ab.pdf",
+    "source": "Ministry of Electronics and Information Technology (MeitY)",
+    "publisher": "Ministry of Electronics and Information Technology, Government of India",
+    "document_type": "Government report",
+    "author": "Ministry of Electronics and Information Technology, Government of India",
+    "published_date": "2019",
+    "language": "English",
+    "file_type": "PDF",
+    "division": "General",
+    "text_extraction_status": "error: PDF extraction requires pypdf; run pip install -r requirements.txt"
+  },
+  {
+    "title": "Report of committee - C on mapping technological capabilities, key policy enablers required across sectors, skilling, reskill",
+    "url": "https://www.meity.gov.in/static/uploads/2024/02/13ab.pdf",
+    "source_page_url": "https://www.meity.gov.in/documents",
+    "file_url": "https://www.meity.gov.in/static/uploads/2024/02/13ab.pdf",
+    "source": "Ministry of Electronics and Information Technology (MeitY)",
+    "publisher": "Ministry of Electronics and Information Technology, Government of India",
+    "document_type": "Government report",
+    "author": "Ministry of Electronics and Information Technology, Government of India",
+    "published_date": "2019",
+    "language": "English",
+    "file_type": "PDF",
+    "division": "General",
+    "text_extraction_status": "error: PDF extraction requires pypdf; run pip install -r requirements.txt"
+  },
+  {
+    "title": "Report of committee - D on cyber security, safety, legal and ethical issues",
+    "url": "https://www.meity.gov.in/static/uploads/2024/02/15ab.pdf",
+    "source_page_url": "https://www.meity.gov.in/documents",
+    "file_url": "https://www.meity.gov.in/static/uploads/2024/02/15ab.pdf",
+    "source": "Ministry of Electronics and Information Technology (MeitY)",
+    "publisher": "Ministry of Electronics and Information Technology, Government of India",
+    "document_type": "Government report",
+    "author": "Ministry of Electronics and Information Technology, Government of India",
+    "published_date": "2019",
+    "language": "English",
+    "file_type": "PDF",
+    "division": "General",
+    "text_extraction_status": "error: PDF extraction requires pypdf; run pip install -r requirements.txt"
+  },
+  {
+    "title": "75@75 India's AI Journey",
+    "url": "https://www.meity.gov.in/static/uploads/2024/03/75-75-India-AI-Journey.pdf",
+    "source_page_url": "https://www.meity.gov.in/documents/publications",
+    "file_url": "https://www.meity.gov.in/static/uploads/2024/03/75-75-India-AI-Journey.pdf",
+    "source": "Ministry of Electronics and Information Technology (MeitY)",
+    "publisher": "Ministry of Electronics and Information Technology, Government of India",
+    "document_type": "Government publication",
+    "author": "Ministry of Electronics and Information Technology, Government of India",
+    "published_date": "2022",
+    "language": "English",
+    "file_type": "PDF",
+    "division": "",
+    "text_extraction_status": "error: PDF extraction requires pypdf; run pip install -r requirements.txt"
+  },
+  {
+    "title": "Healthcare Artificial Intelligence Catalyst (HAIC) Pilot Study",
+    "url": "https://www.niti.gov.in/sites/default/files/2023-02/HAICReportNITIAayog.pdf",
+    "source_page_url": "https://www.niti.gov.in/publications/division-reports",
+    "file_url": "https://www.niti.gov.in/sites/default/files/2023-02/HAICReportNITIAayog.pdf",
+    "source": "NITI Aayog",
+    "publisher": "NITI Aayog, Government of India",
+    "document_type": "Government report",
+    "author": "NITI Aayog, Government of India",
+    "published_date": "July, 2021",
+    "language": "English",
+    "file_type": "PDF",
+    "division": "Health & Family Welfare",
+    "text_extraction_status": "error: PDF extraction requires pypdf; run pip install -r requirements.txt"
+  },
+  {
+    "title": "National Strategy for Artificial Intelligence",
+    "url": "https://www.niti.gov.in/sites/default/files/2023-03/National-Strategy-for-Artificial-Intelligence.pdf",
+    "source_page_url": "https://www.niti.gov.in/publications/division-reports",
+    "file_url": "https://www.niti.gov.in/sites/default/files/2023-03/National-Strategy-for-Artificial-Intelligence.pdf",
+    "source": "NITI Aayog",
+    "publisher": "NITI Aayog, Government of India",
+    "document_type": "Government report",
+    "author": "NITI Aayog, Government of India",
+    "published_date": "June, 2018",
+    "language": "English",
+    "file_type": "PDF",
+    "division": "Science & Technology",
+    "text_extraction_status": "error: PDF extraction requires pypdf; run pip install -r requirements.txt"
+  },
+  {
+    "title": "Roadmap for Job Creation in the AI Economy",
+    "url": "https://www.niti.gov.in/sites/default/files/2025-10/Roadmap_for_Job_Creation_in_the_AI_Economy.pdf",
+    "source_page_url": "https://www.niti.gov.in/publications/division-reports",
+    "file_url": "https://www.niti.gov.in/sites/default/files/2025-10/Roadmap_for_Job_Creation_in_the_AI_Economy.pdf",
+    "source": "NITI Aayog",
+    "publisher": "NITI Aayog, Government of India",
+    "document_type": "Government report",
+    "author": "NITI Aayog, Government of India",
+    "published_date": "October, 2025",
+    "language": "English",
+    "file_type": "PDF",
+    "division": "Frontier Tech Hub",
+    "text_extraction_status": "error: PDF extraction requires pypdf; run pip install -r requirements.txt"
+  },
+  {
+    "title": "Roadmap on AI for Inclusive Societal Development",
+    "url": "https://www.niti.gov.in/sites/default/files/2025-10/Roadmap_On_AI_for_Inclusive_Societal_Development.pdf",
+    "source_page_url": "https://www.niti.gov.in/publications/division-reports",
+    "file_url": "https://www.niti.gov.in/sites/default/files/2025-10/Roadmap_On_AI_for_Inclusive_Societal_Development.pdf",
+    "source": "NITI Aayog",
+    "publisher": "NITI Aayog, Government of India",
+    "document_type": "Government report",
+    "author": "NITI Aayog, Government of India",
+    "published_date": "October, 2025",
+    "language": "English",
+    "file_type": "PDF",
+    "division": "Frontier Tech Hub",
+    "text_extraction_status": "error: PDF extraction requires pypdf; run pip install -r requirements.txt"
+  },
+  {
+    "title": "AI for Viksit Bharat - The Opportunity For Accelerated Economic Growth",
+    "url": "https://www.niti.gov.in/sites/default/files/2025-09/AI-for-Viksit-Bharat-the-opportunity-for-accelerated-economic-growth.pdf",
+    "source_page_url": "https://www.niti.gov.in/publications/division-reports",
+    "file_url": "https://www.niti.gov.in/sites/default/files/2025-09/AI-for-Viksit-Bharat-the-opportunity-for-accelerated-economic-growth.pdf",
+    "source": "NITI Aayog",
+    "publisher": "NITI Aayog, Government of India",
+    "document_type": "Government report",
+    "author": "NITI Aayog, Government of India",
+    "published_date": "September, 2025",
+    "language": "English",
+    "file_type": "PDF",
+    "division": "Frontier Tech Hub",
+    "text_extraction_status": "error: PDF extraction requires pypdf; run pip install -r requirements.txt"
+  },
+  {
+    "title": "Responsible AI-AIForAll",
+    "url": "https://www.niti.gov.in/sites/default/files/2024-09/Ai_for_All_2022_02112022_0.pdf",
+    "source_page_url": "https://www.niti.gov.in/publications/division-reports",
+    "file_url": "https://www.niti.gov.in/sites/default/files/2024-09/Ai_for_All_2022_02112022_0.pdf",
+    "source": "NITI Aayog",
+    "publisher": "NITI Aayog, Government of India",
+    "document_type": "Government report",
+    "author": "NITI Aayog, Government of India",
+    "published_date": "November, 2022",
+    "language": "English",
+    "file_type": "PDF",
+    "division": "Data Management & Analysis",
+    "text_extraction_status": "error: PDF extraction requires pypdf; run pip install -r requirements.txt"
+  },
+  {
+    "title": "Approach Document for India: Part 2- Operationalizing principles for Responsible AI",
+    "url": "https://www.niti.gov.in/sites/default/files/2023-02/Part2-Responsible-AI-12082021.pdf",
+    "source_page_url": "https://www.niti.gov.in/publications/division-reports",
+    "file_url": "https://www.niti.gov.in/sites/default/files/2023-02/Part2-Responsible-AI-12082021.pdf",
+    "source": "NITI Aayog",
+    "publisher": "NITI Aayog, Government of India",
+    "document_type": "Government report",
+    "author": "NITI Aayog, Government of India",
+    "published_date": "August, 2021",
+    "language": "English",
+    "file_type": "PDF",
+    "division": "Data Management & Analysis",
+    "text_extraction_status": "error: PDF extraction requires pypdf; run pip install -r requirements.txt"
+  },
+  {
+    "title": "Approach Document for India Part 1- Principles for Responsible AI",
+    "url": "https://www.niti.gov.in/sites/default/files/2023-02/Responsible-AI-22022021.pdf",
+    "source_page_url": "https://www.niti.gov.in/publications/division-reports",
+    "file_url": "https://www.niti.gov.in/sites/default/files/2023-02/Responsible-AI-22022021.pdf",
+    "source": "NITI Aayog",
+    "publisher": "NITI Aayog, Government of India",
+    "document_type": "Government report",
+    "author": "NITI Aayog, Government of India",
+    "published_date": "February, 2021",
+    "language": "English",
+    "file_type": "PDF",
+    "division": "Science & Technology",
+    "text_extraction_status": "error: PDF extraction requires pypdf; run pip install -r requirements.txt"
+  },
+  {
+    "title": "Towards Responsible AI - Enforcement of Principles",
+    "url": "https://www.niti.gov.in/sites/default/files/2023-02/Towards-Responsible-AI-Enforcement-of-Principles.pdf",
+    "source_page_url": "https://www.niti.gov.in/publications/division-reports",
+    "file_url": "https://www.niti.gov.in/sites/default/files/2023-02/Towards-Responsible-AI-Enforcement-of-Principles.pdf",
+    "source": "NITI Aayog",
+    "publisher": "NITI Aayog, Government of India",
+    "document_type": "Government report",
+    "author": "NITI Aayog, Government of India",
+    "published_date": "January, 2021",
+    "language": "English",
+    "file_type": "PDF",
+    "division": "Data Management & Analysis",
+    "text_extraction_status": "error: PDF extraction requires pypdf; run pip install -r requirements.txt"
+  }
 ]

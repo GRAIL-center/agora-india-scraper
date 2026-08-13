@@ -1,31 +1,149 @@
-# run.py
-import asyncio
-import json
-from scrapers.india_indiaai import scrape_indiaai
-from scrapers.rbi import scrape_rbi
+from __future__ import annotations
 
-async def main():
+import argparse
+import asyncio
+import csv
+import json
+from pathlib import Path
+from typing import Any, Awaitable, Callable
+
+from scrapers.enrichment import enrich_documents
+
+
+Scraper = Callable[[], Awaitable[list[dict[str, Any]]]]
+
+
+async def _scrape_indiaai() -> list[dict[str, Any]]:
+    from scrapers.india_indiaai import scrape_indiaai
+
+    return await scrape_indiaai()
+
+
+async def _scrape_rbi() -> list[dict[str, Any]]:
+    from scrapers.rbi import scrape_rbi
+
+    return await scrape_rbi()
+
+
+async def _scrape_meity() -> list[dict[str, Any]]:
+    from scrapers.meity import scrape_meity
+
+    return await scrape_meity()
+
+
+async def _scrape_niti() -> list[dict[str, Any]]:
+    from scrapers.niti import scrape_niti
+
+    return await scrape_niti()
+
+
+SCRAPERS: dict[str, Scraper] = {
+    "indiaai": _scrape_indiaai,
+    "rbi": _scrape_rbi,
+    "meity": _scrape_meity,
+    "niti": _scrape_niti,
+}
+
+
+def _write_csv(documents: list[dict[str, Any]], path: Path) -> None:
+    preferred = [
+        "title",
+        "author",
+        "published_date",
+        "source",
+        "publisher",
+        "division",
+        "document_type",
+        "language",
+        "url",
+        "source_page_url",
+        "file_url",
+        "file_type",
+        "txt_file",
+        "text_extraction_status",
+    ]
+    extra = sorted(
+        {key for document in documents for key in document} - set(preferred)
+    )
+    fieldnames = [key for key in preferred if any(key in row for row in documents)] + extra
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="", encoding="utf-8") as output:
+        writer = csv.DictWriter(output, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(documents)
+
+
+async def _run_scraper(name: str, scraper: Scraper) -> tuple[str, list[dict[str, Any]]]:
+    print(f"Running {name} scraper...")
+    try:
+        return name, await scraper()
+    except Exception as exc:
+        print(f"{name} scraper failed: {exc}")
+        return name, []
+
+
+async def main(args: argparse.Namespace) -> None:
     print("Starting AGORA India Ingestion Pipeline...")
-    
-    #Run the specific scrapers
-    print("Running IndiaAI scraper...")
-    indiaai_docs = await scrape_indiaai()
-    print("Running RBI scraper...")
-    rbi_docs = await scrape_rbi()  
-    
-    # append more scrapers as created
-    all_documents = indiaai_docs + rbi_docs
-    
+    selected = {name: SCRAPERS[name] for name in args.sources}
+    results = await asyncio.gather(
+        *(_run_scraper(name, scraper) for name, scraper in selected.items())
+    )
+
+    by_source = dict(results)
+    all_documents = [document for _, documents in results for document in documents]
+    for document in all_documents:
+        document.setdefault("author", "")
+        document.setdefault("published_date", "")
+        document.setdefault("publisher", document.get("source", ""))
+        document.setdefault("source_page_url", document.get("url", ""))
+        document.setdefault(
+            "file_url",
+            document.get("url", "")
+            if ".pdf" in document.get("url", "").lower()
+            else "",
+        )
+        document.setdefault("file_type", "PDF" if document["file_url"] else "Web page")
+        document.setdefault("language", "Unknown")
+        document.setdefault("document_type", "Unknown")
+    if args.extract_text:
+        print(f"Extracting metadata and clean text into {args.text_dir}...")
+        all_documents = await enrich_documents(all_documents, args.text_dir)
+
+    output_path = Path(args.output)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(
+        json.dumps(all_documents, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+    if args.csv_output:
+        _write_csv(all_documents, Path(args.csv_output))
+
     print(f"Successfully collected {len(all_documents)} policy documents.")
-    print(f"INDIAAI documents: {len(indiaai_docs)}")
-    print(f"RBI documents: {len(rbi_docs)}")
-    
-    #Save everything to a JSON dataset
-    output_filename = "agora_india_documents.json"
-    with open(output_filename, "w", encoding="utf-8") as f:
-        json.dump(all_documents, f, indent=4, ensure_ascii=False)
-        
-    print(f"Data saved securely to {output_filename}")
+    for name in selected:
+        print(f"{name}: {len(by_source[name])}")
+    print(f"JSON saved to {output_path}")
+    if args.csv_output:
+        print(f"Spreadsheet-ready CSV saved to {args.csv_output}")
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--sources",
+        nargs="+",
+        choices=tuple(SCRAPERS),
+        default=list(SCRAPERS),
+        help="Scrapers to run (default: all)",
+    )
+    parser.add_argument("--output", default="agora_india_documents.json")
+    parser.add_argument("--csv-output", default="agora_india_documents.csv")
+    parser.add_argument(
+        "--extract-text",
+        action="store_true",
+        help="Download source files, discover embedded metadata, and write clean TXT files",
+    )
+    parser.add_argument("--text-dir", default="text")
+    return parser.parse_args()
+
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    asyncio.run(main(parse_args()))
