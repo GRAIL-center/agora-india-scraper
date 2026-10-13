@@ -7,14 +7,14 @@ import os
 from typing import Any
 from urllib.parse import urlencode
 
-from .common import clean_string, fetch_json, is_ai_relevant
+from .common import AI_SEARCH_TERMS, clean_string, fetch_json, is_ai_relevant
 
 
 BASE_URL = "https://www.meity.gov.in"
 API_URL = f"{BASE_URL}/cms/wp-json/document/documents"
 # This is the public key shipped in meity.gov.in's frontend, not a private secret.
 PUBLIC_API_KEY = "4bW5t13453pa"
-SEARCH_TERMS = ("artificial intelligence", "AI", "machine learning", "deepfake")
+SEARCH_TERMS = AI_SEARCH_TERMS
 DOCUMENT_TYPES = {
     "Report": "Government report",
     "Act and policies": "Agency policy",

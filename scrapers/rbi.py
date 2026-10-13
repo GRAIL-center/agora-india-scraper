@@ -1,20 +1,23 @@
 # scrapers/india_rbi.py
-import asyncio
 from playwright.async_api import async_playwright
 from bs4 import BeautifulSoup
 
+from .common import is_ai_relevant
+
+
+SOURCE = "Reserve Bank of India (RBI)"
+AUTHOR = "Reserve Bank of India"
+TARGET_URLS = (
+    ("https://www.rbi.org.in/Scripts/BS_ViewPublicationReport.aspx", "Reports"),
+    ("https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx", "Press Releases"),
+    ("https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12594&Mode=0", "Notifications"),
+    ("https://www.rbi.org.in/Scripts/Regulations.aspx", "Regulations"),
+)
+
 async def scrape_rbi():
-    target_urls = [
-        "https://www.rbi.org.in/Scripts/BS_ViewPublicationReport.aspx",
-        "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx",
-        "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12594&Mode=0",
-        "https://www.rbi.org.in/Scripts/Regulations.aspx"
-    ]
-    
     documents = []
     seen_urls = set()
     
-    ai_keywords = ["ai ", "artificial intelligence", "fintech", "machine learning", "algorithmic", "deepfake", "model governance"]
     blacklisted_words = ["skip to", "subscription", "sign in", "javascript", "training establishment", "contact us", "feedback", "help", "search", "home", "about", "privacy", "terms"]
     
     
@@ -25,7 +28,7 @@ async def scrape_rbi():
         )
         page = await context.new_page()
         
-        for url in target_urls:
+        for url, division in TARGET_URLS:
             try:
                 print(f" -> Crawling sub-portal: {url}")
                 await page.goto(url, wait_until="networkidle", timeout=60000)
@@ -42,9 +45,9 @@ async def scrape_rbi():
                         lower_title = text.lower()
                         
                         is_clutter = any(clutter in lower_title for clutter in blacklisted_words)
-                        is_ai_relevant = any(keyword in lower_title for keyword in ai_keywords)
+                        relevant = is_ai_relevant(text)
                         
-                        if is_ai_relevant and not is_clutter:
+                        if relevant and not is_clutter:
                             if href.startswith('javascript:') or href == '#':
                                 full_url = url 
                             else:
@@ -63,8 +66,16 @@ async def scrape_rbi():
                                 documents.append({
                                     "title": " ".join(text.split()),
                                     "url": full_url,
-                                    "source": "Reserve Bank of India (RBI)",
-                                    "document_type": doc_type
+                                    "source": SOURCE,
+                                    "author": AUTHOR,
+                                    "published_date": "",
+                                    "publisher": AUTHOR,
+                                    "division": division,
+                                    "document_type": doc_type,
+                                    "language": "English",
+                                    "source_page_url": url,
+                                    "file_url": full_url,
+                                    "file_type": "PDF" if ".pdf" in full_url.lower() else "Web page",
                                 })
                                 seen_urls.add(full_url)
                                 

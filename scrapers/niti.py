@@ -8,12 +8,12 @@ from html.parser import HTMLParser
 from typing import Any
 from urllib.parse import urlencode, urljoin
 
-from .common import clean_string, fetch_text, is_ai_relevant
+from .common import AI_SEARCH_TERMS, clean_string, fetch_text, is_ai_relevant
 
 
 BASE_URL = "https://www.niti.gov.in"
 REPORTS_URL = f"{BASE_URL}/publications/division-reports"
-SEARCH_TERMS = ("artificial intelligence", "AI", "machine learning", "deepfake")
+SEARCH_TERMS = AI_SEARCH_TERMS
 
 
 class _NitiTableParser(HTMLParser):

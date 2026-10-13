@@ -55,15 +55,17 @@ Use `python run.py --help` to change output paths or source selection.
 
 ## Common metadata
 
-The pipeline normalizes source-specific data into common columns, including:
+Every row uses the same core columns, in the same order:
 
-- title, author, publisher, and publication date;
-- source organization, division, and document type;
-- source-page and direct-file URLs;
-- file type and language;
+- `title`, `author`, `published_date`, `source`, `publisher`, `division`;
+- `document_type`, `language`, `url`, `source_page_url`, `file_url`, `file_type`;
 - TXT path, page count, extraction status, and character count when text extraction is enabled.
 
-Embedded PDF/HTML metadata is used for author and date discovery when it is present and credible. Institutional government documents use their publishing organization as the author; other sources can leave the author blank rather than guessing.
+Dates are converted to `YYYY-MM-DD`, `YYYY-MM`, or `YYYY` when the source
+provides enough information. Missing dates remain blank rather than being
+invented. Institutional records use the publishing organization as the author,
+including IndiaAI and RBI. For a web-only item, `file_url` contains the direct
+HTML page and `file_type` is `Web page`; PDFs retain their direct download URL.
 
 ## Provisional AGORA classification
 
@@ -91,6 +93,17 @@ References: [AGORA dataset methodology](https://eto.tech/dataset-docs/agora-data
 and [AGORA scope, intake, and screening guide](https://docs.google.com/document/d/1FFtXijPPcEIo0SQpdzuLN2Nu9E8ETW5VioXNQAeF1YQ/edit).
 
 ## Source-specific behavior
+
+MeitY and NITI use the same canonical source-search terms: `artificial
+intelligence`, `AI`, `machine learning`, and `deepfake`. RBI's listing pages use
+the shared AI relevance matcher, which includes specific variants such as
+generative AI, large language models, and responsible AI while avoiding false
+matches such as the word “air.”
+
+IndiaAI records use the organization as author and publisher, the listing page
+as `source_page_url`, the article/report page as `file_url`, and the URL section
+to distinguish News, Research Reports, and AI Standards. A publication date is
+extracted from the listing text when present.
 
 MeitY's current page is client-rendered, and its reports can contain several files inside one CMS record. `scrapers/meity.py` queries the structured public endpoint used by MeitY's own frontend and emits one dataset row per file.
 

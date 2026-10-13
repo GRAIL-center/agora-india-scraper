@@ -1,10 +1,47 @@
 # scrapers/india_indiaai.py
-import asyncio
+import re
+
 from playwright.async_api import async_playwright
 from bs4 import BeautifulSoup
 
+
+SOURCE_URL = "https://indiaai.gov.in/news"
+SOURCE = "IndiaAI Portal"
+AUTHOR = "IndiaAI"
+
+
+def _document_metadata(url: str, link_text: str) -> dict[str, str]:
+    """Derive stable metadata from an IndiaAI result link."""
+    if "/research-reports/" in url:
+        division = "Research Reports"
+        document_type = "Research report"
+    elif "/ai-standards/" in url:
+        division = "AI Standards"
+        document_type = "Standard"
+    else:
+        division = "News"
+        document_type = "News article"
+
+    date_match = re.search(
+        r"\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)"
+        r"\s+\d{1,2},\s+\d{4}\b",
+        link_text,
+        re.IGNORECASE,
+    )
+    return {
+        "author": AUTHOR,
+        "published_date": date_match.group(0) if date_match else "",
+        "publisher": AUTHOR,
+        "division": division,
+        "document_type": document_type,
+        "language": "English",
+        "source_page_url": SOURCE_URL,
+        "file_url": url,
+        "file_type": "Web page",
+    }
+
+
 async def scrape_indiaai():
-    url = "https://indiaai.gov.in/news"
     documents = []
     
     async with async_playwright() as p:
@@ -15,7 +52,7 @@ async def scrape_indiaai():
         page = await context.new_page()
         
         try:
-            await page.goto(url, wait_until="networkidle", timeout=60000)
+            await page.goto(SOURCE_URL, wait_until="networkidle", timeout=60000)
             html_content = await page.content()
             soup = BeautifulSoup(html_content, 'html.parser')
             links = soup.find_all('a')
@@ -32,7 +69,8 @@ async def scrape_indiaai():
                             documents.append({
                                 "title": " ".join(text.split()),
                                 "url": full_url,
-                                "source": "IndiaAI Portal"
+                                "source": SOURCE,
+                                **_document_metadata(full_url, text),
                             })
                             seen_urls.add(href)
         except Exception as e:

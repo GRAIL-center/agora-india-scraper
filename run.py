@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any, Awaitable, Callable
 
 from scrapers.classification import classify_documents
+from scrapers.common import CANONICAL_METADATA_FIELDS, normalize_document
 from scrapers.enrichment import enrich_documents
 
 
@@ -48,18 +49,7 @@ SCRAPERS: dict[str, Scraper] = {
 
 def _write_csv(documents: list[dict[str, Any]], path: Path) -> None:
     preferred = [
-        "title",
-        "author",
-        "published_date",
-        "source",
-        "publisher",
-        "division",
-        "document_type",
-        "language",
-        "url",
-        "source_page_url",
-        "file_url",
-        "file_type",
+        *CANONICAL_METADATA_FIELDS,
         "txt_file",
         "text_extraction_status",
         "agora_scope_decision",
@@ -105,23 +95,13 @@ async def main(args: argparse.Namespace) -> None:
 
     by_source = dict(results)
     all_documents = [document for _, documents in results for document in documents]
-    for document in all_documents:
-        document.setdefault("author", "")
-        document.setdefault("published_date", "")
-        document.setdefault("publisher", document.get("source", ""))
-        document.setdefault("source_page_url", document.get("url", ""))
-        document.setdefault(
-            "file_url",
-            document.get("url", "")
-            if ".pdf" in document.get("url", "").lower()
-            else "",
-        )
-        document.setdefault("file_type", "PDF" if document["file_url"] else "Web page")
-        document.setdefault("language", "Unknown")
-        document.setdefault("document_type", "Unknown")
+    all_documents = [normalize_document(document) for document in all_documents]
     if args.extract_text:
         print(f"Extracting metadata and clean text into {args.text_dir}...")
         all_documents = await enrich_documents(all_documents, args.text_dir)
+        # Extraction libraries return raw MIME values such as ``text/html``;
+        # restore the shared output labels and fill any newly discovered data.
+        all_documents = [normalize_document(document) for document in all_documents]
     if args.classify_agora:
         print(
             "Classifying provisional AGORA scope using "
