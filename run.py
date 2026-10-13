@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 from typing import Any, Awaitable, Callable
 
+from scrapers.classification import classify_documents
 from scrapers.enrichment import enrich_documents
 
 
@@ -61,6 +62,11 @@ def _write_csv(documents: list[dict[str, Any]], path: Path) -> None:
         "file_type",
         "txt_file",
         "text_extraction_status",
+        "agora_scope_decision",
+        "agora_classification_basis",
+        "agora_classification_confidence",
+        "agora_classification_reason",
+        "agora_manual_review_required",
     ]
     extra = sorted(
         {key for document in documents for key in document} - set(preferred)
@@ -70,7 +76,15 @@ def _write_csv(documents: list[dict[str, Any]], path: Path) -> None:
     with path.open("w", newline="", encoding="utf-8") as output:
         writer = csv.DictWriter(output, fieldnames=fieldnames)
         writer.writeheader()
-        writer.writerows(documents)
+        for document in documents:
+            writer.writerow(
+                {
+                    key: json.dumps(value, ensure_ascii=False)
+                    if isinstance(value, (list, dict))
+                    else value
+                    for key, value in document.items()
+                }
+            )
 
 
 async def _run_scraper(name: str, scraper: Scraper) -> tuple[str, list[dict[str, Any]]]:
@@ -108,6 +122,16 @@ async def main(args: argparse.Namespace) -> None:
     if args.extract_text:
         print(f"Extracting metadata and clean text into {args.text_dir}...")
         all_documents = await enrich_documents(all_documents, args.text_dir)
+    if args.classify_agora:
+        print(
+            "Classifying provisional AGORA scope using "
+            f"{args.classification_input} evidence..."
+        )
+        all_documents = classify_documents(
+            all_documents,
+            input_mode=args.classification_input,
+            summary_field=args.summary_field,
+        )
 
     output_path = Path(args.output)
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -142,6 +166,25 @@ def parse_args() -> argparse.Namespace:
         help="Download source files, discover embedded metadata, and write clean TXT files",
     )
     parser.add_argument("--text-dir", default="text")
+    parser.add_argument(
+        "--classify-agora",
+        action="store_true",
+        help="Add provisional AGORA scope classification fields",
+    )
+    parser.add_argument(
+        "--classification-input",
+        choices=("auto", "text", "summary"),
+        default="auto",
+        help=(
+            "Evidence used with metadata: auto prefers text then summary; "
+            "text and summary force one comparison mode (default: auto)"
+        ),
+    )
+    parser.add_argument(
+        "--summary-field",
+        default="summary",
+        help="Record field containing a supplied summary (default: summary)",
+    )
     return parser.parse_args()
 
 

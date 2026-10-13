@@ -33,6 +33,18 @@ Also download each source and create cleaned TXT files:
 python run.py --sources meity niti --extract-text
 ```
 
+Add provisional AGORA scope classification using metadata plus extracted text,
+falling back to a supplied summary when text is unavailable:
+
+```bash
+python run.py --extract-text --classify-agora
+```
+
+To compare the two evidence strategies explicitly, use
+`--classification-input text` or `--classification-input summary`. Summary mode
+looks for `summary` by default; use `--summary-field FIELD_NAME` when upstream
+data uses a different field. The scrapers do not generate summaries themselves.
+
 The default outputs are:
 
 - `agora_india_documents.json`: structured pipeline data.
@@ -52,6 +64,31 @@ The pipeline normalizes source-specific data into common columns, including:
 - TXT path, page count, extraction status, and character count when text extraction is enabled.
 
 Embedded PDF/HTML metadata is used for author and date discovery when it is present and credible. Institutional government documents use their publishing organization as the author; other sources can leave the author blank rather than guessing.
+
+## Provisional AGORA classification
+
+The optional classifier follows AGORA's published scope: laws, regulations,
+standards, and similar governance documents should directly and substantively
+address the development, deployment, or use of AI. It treats broad terms such
+as “algorithm,” “automation,” “data science,” and “emerging technology” as
+ambiguous unless clearer AI evidence is present.
+
+Each classified row receives:
+
+- `agora_scope_decision`: `provisional_in_scope`,
+  `provisional_out_of_scope`, or `needs_review`;
+- `agora_classification_basis`: `metadata_plus_text`,
+  `metadata_plus_summary`, or `metadata_only`;
+- a confidence value, a short reason, matched AI and governance terms, and a
+  manual-review flag.
+
+The output is triage, not a final screening decision. AGORA's guidance says
+that applying “directly and substantively” requires analyst judgment, so
+`agora_manual_review_required` is always true. Full authoritative text is the
+preferred input; summary mode is a lower-confidence comparison or fallback.
+
+References: [AGORA dataset methodology](https://eto.tech/dataset-docs/agora-dataset/index.html#scope)
+and [AGORA scope, intake, and screening guide](https://docs.google.com/document/d/1FFtXijPPcEIo0SQpdzuLN2Nu9E8ETW5VioXNQAeF1YQ/edit).
 
 ## Source-specific behavior
 
