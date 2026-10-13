@@ -1,5 +1,3 @@
-"""Scraper for AI-related reports published by NITI Aayog."""
-
 from __future__ import annotations
 
 import asyncio
@@ -114,7 +112,6 @@ async def _search_niti(term: str) -> list[dict[str, Any]]:
 
 
 async def scrape_niti() -> list[dict[str, Any]]:
-    """Collect and deduplicate AI-related NITI Aayog reports."""
     results = await asyncio.gather(
         *(_search_niti(term) for term in SEARCH_TERMS), return_exceptions=True
     )

@@ -1,11 +1,3 @@
-"""Conservative, provisional AGORA scope classification.
-
-AGORA's published screening guidance treats scope as a human judgment: a
-document should directly and substantively address the development,
-deployment, or use of AI.  This module supplies an auditable first-pass triage
-signal; it does not replace screening against the authoritative document.
-"""
-
 from __future__ import annotations
 
 import re
@@ -54,9 +46,6 @@ AI_PATTERNS = {
     "synthetic media": re.compile(r"\b(?:synthetic media|deepfakes?)\b", re.I),
 }
 
-# The AGORA guide says that broad concepts do not qualify without another
-# indication that AI itself is at issue.  These signals therefore trigger
-# review, rather than an automatic in-scope result.
 AMBIGUOUS_AI_PATTERNS = {
     "algorithm": re.compile(r"\balgorithms?\b", re.I),
     "automation": re.compile(r"\bautomat(?:ion|ed|ic)\b", re.I),
@@ -92,7 +81,6 @@ def _join_values(document: dict[str, Any], fields: Iterable[str]) -> str:
 
 
 def _read_document_text(document: dict[str, Any], limit: int = 500_000) -> str:
-    """Read inline or extracted text without making network requests."""
     for field in ("text", "full_text"):
         value = document.get(field)
         if isinstance(value, str) and value.strip():
@@ -121,7 +109,6 @@ def _match_count(text: str, patterns: dict[str, re.Pattern[str]]) -> int:
 
 
 def _ai_and_governance_are_nearby(text: str, radius: int = 300) -> bool:
-    """Return true when an AI term and governance language share a local window."""
     for ai_pattern in AI_PATTERNS.values():
         for match in ai_pattern.finditer(text):
             start = max(0, match.start() - radius)
@@ -154,12 +141,6 @@ def classify_document(
     input_mode: ClassificationInput = "auto",
     summary_field: str = "summary",
 ) -> dict[str, Any]:
-    """Add a provisional AGORA scope decision and its supporting signals.
-
-    ``auto`` prefers authoritative full text, then falls back to a supplied
-    summary.  ``text`` and ``summary`` make the comparison mode explicit.  If
-    the selected evidence is missing, classification uses metadata only.
-    """
     if input_mode not in {"auto", "text", "summary"}:
         raise ValueError(f"unsupported classification input: {input_mode}")
 

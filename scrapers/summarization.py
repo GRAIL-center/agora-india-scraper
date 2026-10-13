@@ -1,5 +1,3 @@
-"""Deterministic short summaries generated from locally extracted document text."""
-
 from __future__ import annotations
 
 import math
@@ -122,7 +120,6 @@ def summarize_text(
     sentence_count: int = 3,
     max_words: int = 100,
 ) -> str:
-    """Select representative source sentences and return them in source order."""
     if sentence_count < 1:
         raise ValueError("sentence_count must be at least 1")
     if max_words < 20:

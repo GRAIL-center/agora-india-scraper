@@ -1,5 +1,3 @@
-"""Metadata discovery and clean TXT generation shared by every scraper."""
-
 from __future__ import annotations
 
 import asyncio
@@ -27,8 +25,6 @@ IGNORED_PDF_AUTHORS = {
 
 
 class _ReadableHTMLParser(HTMLParser):
-    """Small dependency-free extractor for article text and common metadata."""
-
     SKIP_TAGS = {"script", "style", "nav", "footer", "header", "aside", "form", "noscript"}
     BLOCK_TAGS = {
         "article",
@@ -77,7 +73,6 @@ class _ReadableHTMLParser(HTMLParser):
 
 
 def _remove_repeated_page_lines(pages: list[str]) -> list[str]:
-    """Remove likely running headers/footers repeated on many PDF pages."""
     normalized_pages: list[list[str]] = []
     counts: Counter[str] = Counter()
     for page in pages:
@@ -95,7 +90,6 @@ def _remove_repeated_page_lines(pages: list[str]) -> list[str]:
 
 
 def clean_extracted_text(text: str) -> str:
-    """Normalize Unicode, repair wrapped words, and retain readable paragraphs."""
     text = unicodedata.normalize("NFKC", text).replace("\x00", "")
     text = re.sub(r"(?<=\w)-\s*\n\s*(?=[a-z])", "", text)
     text = re.sub(r"[ \t]+", " ", text)
@@ -116,8 +110,6 @@ def _extract_pdf(content: bytes) -> tuple[str, dict[str, Any]]:
     except ImportError as exc:
         raise RuntimeError("PDF extraction requires pypdf; run pip install -r requirements.txt") from exc
 
-    # Some government PDFs have repairable cross-reference defects. pypdf can
-    # recover them, but its per-object warnings otherwise overwhelm CLI output.
     logging.getLogger("pypdf").setLevel(logging.ERROR)
     reader = PdfReader(io.BytesIO(content))
     pages = [(page.extract_text() or "") for page in reader.pages]
@@ -216,7 +208,6 @@ async def enrich_document(document: dict[str, Any], text_dir: Path) -> dict[str,
 async def enrich_documents(
     documents: list[dict[str, Any]], text_dir: str | Path = "text"
 ) -> list[dict[str, Any]]:
-    """Enrich documents concurrently while keeping failures on individual rows."""
     output_dir = Path(text_dir)
     semaphore = asyncio.Semaphore(4)
 

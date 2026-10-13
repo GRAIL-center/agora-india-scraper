@@ -103,8 +103,6 @@ async def main(args: argparse.Namespace) -> None:
     if args.extract_text or args.summarize:
         print(f"Extracting metadata and clean text into {args.text_dir}...")
         all_documents = await enrich_documents(all_documents, args.text_dir)
-        # Extraction libraries return raw MIME values such as ``text/html``;
-        # restore the shared output labels and fill any newly discovered data.
         all_documents = [normalize_document(document) for document in all_documents]
     if args.summarize:
         print("Creating short extractive summaries from the cleaned text...")

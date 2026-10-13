@@ -1,5 +1,3 @@
-"""Shared network and normalization helpers for the India scrapers."""
-
 from __future__ import annotations
 
 import asyncio
@@ -18,9 +16,6 @@ USER_AGENT = (
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 )
 
-# These are the canonical terms submitted to sources that support keyword
-# search. Sources that expose only a listing page use ``is_ai_relevant`` below,
-# which applies the same concepts plus common AI-specific variants.
 AI_SEARCH_TERMS = ("artificial intelligence", "AI", "machine learning", "deepfake")
 
 CANONICAL_METADATA_FIELDS = (
@@ -59,14 +54,12 @@ SOURCE_DEFAULTS = {
 
 
 def clean_string(value: Any) -> str:
-    """Return a decoded, single-spaced string for inconsistent CMS values."""
     if value is None:
         return ""
     return " ".join(unescape(str(value)).split())
 
 
 def normalize_date(value: Any) -> str:
-    """Normalize known source date formats without inventing missing dates."""
     text = clean_string(value)
     if not text:
         return ""
@@ -98,11 +91,9 @@ def _canonical_file_type(value: Any, file_url: str) -> str:
 
 
 def normalize_document(document: dict[str, Any]) -> dict[str, Any]:
-    """Return a record with one stable core schema across every source."""
     source = clean_string(document.get("source"))
     defaults = SOURCE_DEFAULTS.get(source, {})
     url = clean_string(document.get("url"))
-    # For an HTML item, its page URL is also the direct retrievable file link.
     file_url = clean_string(document.get("file_url")) or url
     source_page_url = clean_string(document.get("source_page_url")) or url or file_url
 
@@ -130,7 +121,6 @@ def normalize_document(document: dict[str, Any]) -> dict[str, Any]:
 
 
 def is_ai_relevant(value: str) -> bool:
-    """Match AI topics without treating words such as ``air`` as an AI hit."""
     value = clean_string(value)
     patterns = (
         r"\bartificial intelligence\b",

@@ -43,8 +43,6 @@ class MeityParserTests(unittest.TestCase):
             ]
         }
         documents = parse_meity_response(payload, "Report")
-        # The containing CMS record is AI-specific, so both member files are
-        # intentionally retained even when a child title omits the keyword.
         self.assertEqual(len(documents), 2)
         self.assertEqual(documents[0]["file_url"], "https://example.gov/a.pdf")
         self.assertEqual(documents[0]["published_date"], "2019")

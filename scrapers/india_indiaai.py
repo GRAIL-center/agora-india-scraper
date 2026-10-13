@@ -1,4 +1,3 @@
-# scrapers/india_indiaai.py
 import re
 
 from playwright.async_api import async_playwright
@@ -11,7 +10,6 @@ AUTHOR = "IndiaAI"
 
 
 def _document_metadata(url: str, link_text: str) -> dict[str, str]:
-    """Derive stable metadata from an IndiaAI result link."""
     if "/research-reports/" in url:
         division = "Research Reports"
         document_type = "Research report"

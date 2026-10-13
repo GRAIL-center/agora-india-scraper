@@ -1,5 +1,3 @@
-"""Scraper for AI policy documents published by MeitY."""
-
 from __future__ import annotations
 
 import asyncio
@@ -12,7 +10,6 @@ from .common import AI_SEARCH_TERMS, clean_string, fetch_json, is_ai_relevant
 
 BASE_URL = "https://www.meity.gov.in"
 API_URL = f"{BASE_URL}/cms/wp-json/document/documents"
-# This is the public key shipped in meity.gov.in's frontend, not a private secret.
 PUBLIC_API_KEY = "4bW5t13453pa"
 SEARCH_TERMS = AI_SEARCH_TERMS
 DOCUMENT_TYPES = {
@@ -48,14 +45,10 @@ def _detail_url(post: dict[str, Any], document_type: str) -> str:
         "Guidelines": "guidelines",
     }
     section = slug_by_type.get(document_type, "reports")
-    # MeitY's detail URLs contain an opaque, frontend-generated ID and have
-    # changed across site migrations. The stable section URL is preferable as
-    # provenance; ``file_url`` always points to the actual document.
     return f"{BASE_URL}/documents/{section}" if section != "reports" else f"{BASE_URL}/documents"
 
 
 def parse_meity_response(payload: dict[str, Any], document_type: str) -> list[dict[str, Any]]:
-    """Flatten MeitY's grouped CMS records into one row per source file."""
     documents: list[dict[str, Any]] = []
     for post in payload.get("posts", []):
         acf = post.get("acf_data") or {}
@@ -137,7 +130,6 @@ async def _search_meity(document_type: str, search_term: str) -> list[dict[str, 
 
 
 async def scrape_meity() -> list[dict[str, Any]]:
-    """Collect and deduplicate AI-related MeitY documents."""
     results = await asyncio.gather(
         *(
             _search_meity(document_type, term)
