@@ -10,6 +10,7 @@ from typing import Any, Awaitable, Callable
 from scrapers.classification import classify_documents
 from scrapers.common import CANONICAL_METADATA_FIELDS, normalize_document
 from scrapers.enrichment import enrich_documents
+from scrapers.summarization import summarize_documents
 
 
 Scraper = Callable[[], Awaitable[list[dict[str, Any]]]]
@@ -50,6 +51,9 @@ SCRAPERS: dict[str, Scraper] = {
 def _write_csv(documents: list[dict[str, Any]], path: Path) -> None:
     preferred = [
         *CANONICAL_METADATA_FIELDS,
+        "summary",
+        "summary_method",
+        "summary_status",
         "txt_file",
         "text_extraction_status",
         "agora_scope_decision",
@@ -96,12 +100,19 @@ async def main(args: argparse.Namespace) -> None:
     by_source = dict(results)
     all_documents = [document for _, documents in results for document in documents]
     all_documents = [normalize_document(document) for document in all_documents]
-    if args.extract_text:
+    if args.extract_text or args.summarize:
         print(f"Extracting metadata and clean text into {args.text_dir}...")
         all_documents = await enrich_documents(all_documents, args.text_dir)
         # Extraction libraries return raw MIME values such as ``text/html``;
         # restore the shared output labels and fill any newly discovered data.
         all_documents = [normalize_document(document) for document in all_documents]
+    if args.summarize:
+        print("Creating short extractive summaries from the cleaned text...")
+        all_documents = summarize_documents(
+            all_documents,
+            sentence_count=args.summary_sentences,
+            max_words=args.summary_max_words,
+        )
     if args.classify_agora:
         print(
             "Classifying provisional AGORA scope using "
@@ -146,6 +157,25 @@ def parse_args() -> argparse.Namespace:
         help="Download source files, discover embedded metadata, and write clean TXT files",
     )
     parser.add_argument("--text-dir", default="text")
+    parser.add_argument(
+        "--summarize",
+        action="store_true",
+        help=(
+            "Extract text and add a short deterministic summary to each JSON/CSV row"
+        ),
+    )
+    parser.add_argument(
+        "--summary-sentences",
+        type=int,
+        default=3,
+        help="Maximum selected sentences per generated summary (default: 3)",
+    )
+    parser.add_argument(
+        "--summary-max-words",
+        type=int,
+        default=100,
+        help="Maximum words per generated summary (default: 100)",
+    )
     parser.add_argument(
         "--classify-agora",
         action="store_true",

@@ -33,6 +33,16 @@ Also download each source and create cleaned TXT files:
 python run.py --sources meity niti --extract-text
 ```
 
+Create short summaries from the cleaned text and add them to the JSON and CSV:
+
+```bash
+python run.py --summarize
+```
+
+`--summarize` automatically enables text extraction. Summaries contain up to
+three representative source sentences and 100 words by default. Adjust those
+limits with `--summary-sentences` and `--summary-max-words`.
+
 Add provisional AGORA scope classification using metadata plus extracted text,
 falling back to a supplied summary when text is unavailable:
 
@@ -59,6 +69,7 @@ Every row uses the same core columns, in the same order:
 
 - `title`, `author`, `published_date`, `source`, `publisher`, `division`;
 - `document_type`, `language`, `url`, `source_page_url`, `file_url`, `file_type`;
+- generated `summary`, `summary_method`, and `summary_status` when summarization is enabled;
 - TXT path, page count, extraction status, and character count when text extraction is enabled.
 
 Dates are converted to `YYYY-MM-DD`, `YYYY-MM`, or `YYYY` when the source
@@ -88,6 +99,20 @@ The output is triage, not a final screening decision. AGORA's guidance says
 that applying “directly and substantively” requires analyst judgment, so
 `agora_manual_review_required` is always true. Full authoritative text is the
 preferred input; summary mode is a lower-confidence comparison or fallback.
+
+To explicitly classify using the generated summaries rather than full text:
+
+```bash
+python run.py --summarize --classify-agora --classification-input summary
+```
+
+## Automated summaries
+
+The summary stage is local, deterministic, and extractive: it ranks sentences
+from the cleaned document text, selects the most representative ones, and
+keeps them in their original order. It does not call an external model or add
+facts that are absent from the source. `summary_status` identifies documents
+where extraction failed or no readable text was available.
 
 References: [AGORA dataset methodology](https://eto.tech/dataset-docs/agora-dataset/index.html#scope)
 and [AGORA scope, intake, and screening guide](https://docs.google.com/document/d/1FFtXijPPcEIo0SQpdzuLN2Nu9E8ETW5VioXNQAeF1YQ/edit).
