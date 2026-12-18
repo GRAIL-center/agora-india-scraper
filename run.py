@@ -39,12 +39,17 @@ async def _scrape_niti() -> list[dict[str, Any]]:
 
     return await scrape_niti()
 
+async def _scrape_trai() -> list[dict[str, Any]]:
+    from scrapers.trai import scrape_trai
+
+    return await scrape_trai()
 
 SCRAPERS: dict[str, Scraper] = {
     "indiaai": _scrape_indiaai,
     "rbi": _scrape_rbi,
     "meity": _scrape_meity,
     "niti": _scrape_niti,
+    "trai": _scrape_trai,
 }
 
 
